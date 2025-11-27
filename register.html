@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pendaftaran Siswa Baru - Ponpes Raudhatul Ulum</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container">
+            <div>
+                <i class="fas fa-phone"></i> (0265) 123-4567
+                <i class="fas fa-envelope" style="margin-left: 20px;"></i> info@raudhatululum.sch.id
+            </div>
+            <div>
+                <a href="masuk.html" style="margin-left: 20px;"><i class="fas fa-cog"></i> Portal Admin</a>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <div class="logo-icon-image">
+                    <img src="img/logo-hero.png" alt="Logo Ponpes Raudhatul Ulum" loading="lazy">
+                </div>
+                <div class="logo-text">
+                    <h1>Ponpes Raudhatul Ulum</h1>
+                    <p>Sistem Informasi Ponpes</p>
+                </div>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html#beranda">Beranda</a></li>
+                <li><a href="index.html#profil">Profil</a></li>
+                <li><a href="masuk.html">Masuk</a></li>
+                <li><a href="index.html#berita">Berita</a></li>
+                <li><a href="index.html#kontak">Kontak</a></li>
+                <li><a href="register.html">Pendaftaran</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- Landing Page Pendaftaran -->
+    <main id="pendaftaran-page" class="pendaftaran-landing" style="background-image: url('img/Landing-page-register.jpeg');">
+        <div class="pendaftaran-container">
+            <div class="pendaftaran-header">
+                <h1><i class="fas fa-user-plus"></i> Form Pendaftaran Siswa Baru</h1>
+                <p>Tahun Ajaran 2026/2027 - Ponpes Raudhatul Ulum</p>
+            </div>
+
+            <!-- FORM PENDAFTARAN -->
+            <form class="pendaftaran-form" id="formPendaftaran" onsubmit="handlePendaftaran(event)" novalidate>
+                <h3 class="form-section-title"><i class="fas fa-user"></i> Data Calon Siswa</h3>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap <span class="required">*</span></label>
+                        <input type="text" id="nama" name="nama" required placeholder="Nama lengkap sesuai akta kelahiran">
+                    </div>
+                    <div class="form-group">
+                        <label for="nisn">NISN <span class="required">*</span></label>
+                        <input type="text" id="nisn" name="nisn" required placeholder="Nomor Induk Siswa Nasional">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tempat_lahir">Tempat Lahir <span class="required">*</span></label>
+                        <input type="text" id="tempat_lahir" name="tempat_lahir" required placeholder="Kota/Kabupaten">
+                    </div>
+                    <div class="form-group">
+                        <label for="tanggal_lahir">Tanggal Lahir <span class="required">*</span></label>
+                        <input type="date" id="tanggal_lahir" name="tanggal_lahir" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jenis_kelamin">Jenis Kelamin <span class="required">*</span></label>
+                        <select id="jenis_kelamin" name="jenis_kelamin" required>
+                            <option value="">Pilih Jenis Kelamin</option>
+                            <option value="L">Laki-laki</option>
+                            <option value="P">Perempuan</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="agama">Agama <span class="required">*</span></label>
+                        <select id="agama" name="agama" required>
+                            <option value="">Pilih Agama</option>
+                            <option value="Islam">Islam</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="alamat">Alamat Lengkap <span class="required">*</span></label>
+                    <textarea id="alamat" name="alamat" rows="3" required placeholder="Alamat lengkap tempat tinggal"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">No. Telepon/HP <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" required placeholder="08xxxxxxxxxx">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="email@contoh.com">
+                    </div>
+                </div>
+
+                <h3 class="form-section-title"><i class="fas fa-school"></i> Data Pendidikan Sebelumnya</h3>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="asal_sekolah">Asal Sekolah <span class="required">*</span></label>
+                        <input type="text" id="asal_sekolah" name="asal_sekolah" required placeholder="Nama sekolah asal">
+                    </div>
+                    <div class="form-group">
+                        <label for="tahun_lulus">Tahun Lulus <span class="required">*</span></label>
+                        <input type="number" id="tahun_lulus" name="tahun_lulus" required placeholder="2025" min="1900" max="2100">
+                    </div>
+                </div>
+
+                <h3 class="form-section-title"><i class="fas fa-users"></i> Data Orang Tua/Wali</h3>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nama_ayah">Nama Ayah <span class="required">*</span></label>
+                        <input type="text" id="nama_ayah" name="nama_ayah" required placeholder="Nama lengkap ayah">
+                    </div>
+                    <div class="form-group">
+                        <label for="pekerjaan_ayah">Pekerjaan Ayah <span class="required">*</span></label>
+                        <input type="text" id="pekerjaan_ayah" name="pekerjaan_ayah" required placeholder="Pekerjaan ayah">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nama_ibu">Nama Ibu <span class="required">*</span></label>
+                        <input type="text" id="nama_ibu" name="nama_ibu" required placeholder="Nama lengkap ibu">
+                    </div>
+                    <div class="form-group">
+                        <label for="pekerjaan_ibu">Pekerjaan Ibu <span class="required">*</span></label>
+                        <input type="text" id="pekerjaan_ibu" name="pekerjaan_ibu" required placeholder="Pekerjaan ibu">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone_orang_tua">No. HP Orang Tua <span class="required">*</span></label>
+                        <input type="tel" id="phone_orang_tua" name="phone_orang_tua" required placeholder="08xxxxxxxxxx">
+                    </div>
+                    <div class="form-group">
+                        <label for="penghasilan_orang_tua">Penghasilan Orang Tua <span class="required">*</span></label>
+                        <select id="penghasilan_orang_tua" name="penghasilan_orang_tua" required>
+                            <option value="">Pilih Range Penghasilan</option>
+                            <option value="1">&lt; Rp 1.000.000</option>
+                            <option value="2">Rp 1.000.000 - Rp 3.000.000</option>
+                            <option value="3">Rp 3.000.000 - Rp 5.000.000</option>
+                            <option value="4">&gt; Rp 5.000.000</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-paper-plane"></i> Kirim Pendaftaran
+                    </button>
+                    <button type="button" class="btn-cancel" onclick="window.location.href='index.html'">
+                        <i class="fas fa-times"></i> Batal
+                    </button>
+                </div>
+
+                <div class="success-message" id="successPendaftaran" style="display:none; margin-top:16px;">
+                    <i class="fas fa-check-circle"></i> Pendaftaran berhasil dikirim! Kami akan menghubungi Anda segera.
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+    (function() {
+        // Ubah jika folder api berbeda
+        const API_BASE = '/raudhatululum/api';
+
+        function el(id){ return document.getElementById(id); }
+
+        async function handlePendaftaran(event){
+            event.preventDefault();
+            const form = el('formPendaftaran');
+            const submitBtn = form.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            const prevText = submitBtn.innerHTML;
+            submitBtn.innerHTML = 'Mengirim...';
+
+            const payload = {
+                nama: el('nama').value.trim(),
+                nisn: el('nisn').value.trim(),
+                tempat_lahir: el('tempat_lahir').value.trim(),
+                tanggal_lahir: el('tanggal_lahir').value || null,
+                jenis_kelamin: el('jenis_kelamin').value,
+                agama: el('agama').value,
+                alamat: el('alamat').value.trim(),
+                phone: el('phone').value.trim(),
+                email: el('email').value.trim() || null,
+                asal_sekolah: el('asal_sekolah').value.trim(),
+                tahun_lulus: el('tahun_lulus').value || null,
+                nama_ayah: el('nama_ayah').value.trim(),
+                pekerjaan_ayah: el('pekerjaan_ayah').value.trim(),
+                nama_ibu: el('nama_ibu').value.trim(),
+                pekerjaan_ibu: el('pekerjaan_ibu').value.trim(),
+                phone_orang_tua: el('phone_orang_tua').value.trim(),
+                penghasilan_orang_tua: el('penghasilan_orang_tua').value
+            };
+
+            // Simple validation
+            const required = ['nama','nisn','tempat_lahir','tanggal_lahir','jenis_kelamin','agama','alamat','phone','asal_sekolah','tahun_lulus','nama_ayah','nama_ibu','phone_orang_tua','penghasilan_orang_tua'];
+            for (const k of required){
+                if (!payload[k] || (typeof payload[k] === 'string' && payload[k].trim() === '')) {
+                    alert('Mohon lengkapi semua field bertanda * sebelum mengirim.');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = prevText;
+                    return;
+                }
+            }
+
+            // optional - basic NISN numeric check (adjust as needed)
+            if (payload.nisn && !/^\d+$/.test(payload.nisn)) {
+                if (!confirm('NISN tampaknya mengandung karakter non-numeric. Lanjutkan?')) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = prevText;
+                    return;
+                }
+            }
+
+            // Kirim ke server (JSON)
+            try {
+                const res = await fetch(`${API_BASE}/submit_registration.php`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify(payload)
+                });
+
+                if (!res.ok) {
+                    const text = await res.text();
+                    throw new Error(`HTTP ${res.status} - ${text}`);
+                }
+
+                const json = await res.json();
+                if (json && json.success) {
+                    el('successPendaftaran').style.display = 'block';
+                    form.reset();
+                } else {
+                    // server mungkin mengirim error message
+                    const msg = json && (json.message || json.error) ? (json.message || json.error) : 'Server menolak pendaftaran';
+                    alert('Gagal: ' + msg);
+                    console.warn('submit_registration response:', json);
+                }
+            } catch (err) {
+                console.warn('Gagal kirim ke API submit_registration.php:', err);
+
+                // fallback lokal: simpan di localStorage agar tidak hilang
+                try {
+                    const key = 'registrations';
+                    const existing = JSON.parse(localStorage.getItem(key) || '[]');
+                    payload.created_at = new Date().toISOString();
+                    payload.status = 'baru (lokal)';
+                    existing.push(payload);
+                    localStorage.setItem(key, JSON.stringify(existing));
+
+                    el('successPendaftaran').style.display = 'block';
+                    form.reset();
+                    console.info('Disimpan ke localStorage (fallback).');
+                } catch (le) {
+                    console.error('Gagal menyimpan ke localStorage:', le);
+                    alert('Gagal menyimpan pendaftaran. Periksa console untuk detail.');
+                }
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = prevText;
+            }
+        }
+
+        // expose to global for inline onsubmit
+        window.handlePendaftaran = handlePendaftaran;
+
+        // init menu toggle if script.js belum meng-handle
+        document.addEventListener('DOMContentLoaded', function(){
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+            const menuOverlay = document.getElementById('menuOverlay');
+            if (menuToggle && navLinks && menuOverlay) {
+                menuToggle.addEventListener('click', function(e){
+                    e.preventDefault();
+                    e.stopPropagation();
+                    menuToggle.classList.toggle('active');
+                    navLinks.classList.toggle('active');
+                    menuOverlay.classList.toggle('active');
+                    document.body.classList.toggle('menu-open');
+                });
+                menuOverlay.addEventListener('click', function(){
+                    menuToggle.classList.remove('active');
+                    navLinks.classList.remove('active');
+                    menuOverlay.classList.remove('active');
+                    document.body.classList.remove('menu-open');
+                });
+            }
+        });
+    })();
+    </script>
+</body>
+</html>
